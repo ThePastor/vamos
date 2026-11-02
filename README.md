@@ -33,7 +33,7 @@ The account is what lets you pick the app back up on another phone, or after cle
 
 Below 100 XP **nothing is written to any server** — no row, no id, no record that you opened the link. Progress lives in your browser's own storage.
 
-Once you make an account, what leaves your device is: your first name, the email address you gave, an identifier derived from your password (never the password itself), and your practice progress. It goes to a Supabase project **hosted in Canada**, owned by JohnsonXCorp, and is used to tell learners apart and to reach you about the app. It is not sold, not shared, and not added to any mailing list you did not ask for.
+Once you make an account, what leaves your device is: your first name, the email address you gave, an identifier derived from your password (never the password itself), and your practice progress. It goes to a Supabase project **hosted in Canada**, owned by JohnsonX Labs, and is used to tell learners apart and to reach you about the app. It is not sold, not shared, and not added to any mailing list you did not ask for.
 
 Clearing your browser's site data removes the local copy; the account copy stays until you ask for it to be removed.
 
@@ -43,11 +43,11 @@ One self-contained `index.html` — no build step to serve it, no dependencies t
 
 Vamos and **Hablemos** are the same engine with different brand files: same lessons and mechanics, different cast, palette and languages.
 
-Built by **Johnson[X]Corp**. The version and build date sit in the footer of every page, next to *What changed*.
+Built by **Johnson[X] Labs**. The version and build date sit in the footer of every page, next to *What changed*.
 
 ## Licence — this is not open source
 
-**Copyright © 2026 JohnsonXCorp. All rights reserved.**
+**Copyright © 2026 Anndy Johnson, operating as JohnsonX Labs. All rights reserved.**
 
 The repository is public so the app can be served from GitHub Pages, and so anyone can check for themselves what the page does. It is **not** published for reuse.
 
