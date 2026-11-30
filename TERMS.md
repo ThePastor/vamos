@@ -1,6 +1,6 @@
 # Terms of use
 
-**Vamos** and **Hablemos** are published by Anndy Johnson, operating as JohnsonX Labs.
+**Vamos** and **Hablemos** are published by Anndy Johnson, operating as Altamar Digital Studio.
 Using either application means accepting these terms. They are short on purpose.
 
 Last updated: 4 September 2026.
@@ -80,7 +80,7 @@ app and clearing its site data. To have a synced account deleted, ask.
 
 ## Contact and law
 
-johnsonxcorp@outlook.com
+altamardigitalstudio@gmail.com
 
 Governed by the laws of British Columbia and the federal laws of Canada applicable
 therein.
