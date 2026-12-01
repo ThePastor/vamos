@@ -5,8 +5,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Vamos">
-<meta name="theme-color" content="#F4F7FA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E1116" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6FAF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#071D26" media="(prefers-color-scheme: dark)">
 <!-- The card a shared link unfurls into: the app's own mark and its own words, in the brand's
      colours, rather than a bare URL. og:image has to be absolute, so it is built from BRAND_SITE.
 
@@ -1987,6 +1987,79 @@ html.standalone #testbar { top: calc(64px + max(env(safe-area-inset-top, 0px), 6
 
 /* v36: the footer names the maker once (the By Altamar Digital Studio link); the dedication stays under the Home hero */
 .foot #footcredit{display:none}
+
+/* ================= LAGOON (v37): Vamos's Island Market =================
+   Caribbean turquoise and shore pastels — shallows, coral, sand, sage, sky and a soft lilac — with
+   Tuk on a little island above the sea. A palette like the others: light and dark halves, and the
+   home-card hues for both. */
+:root[data-palette="lagoon"] {
+  --bg: #F6FAF9; --surface: #FFFFFF; --surface-2: #E6F3F2; --sand: #F4EEE2;
+  --pink-1: #DDF4F3; --pink-2: #B5E8EA; --pink-3: #8EDBE0; --pink-4: #5CD3DB; --pink-5: #12A9B8; --pink-ink: #04262E;
+  --ink: #0E2A3A; --ink-2: #33505C; --ink-3: #5F767E; --line: #16405A; --line-soft: #D3E3E3; --dot: #16405A;
+  --shape: #8EDBE0; --tile-3: #8EDBE0; --inverse: #0E2A3A; --inverse-ink: #DDF4F3; --inverse-ink-2: #8FB3BC;
+  --sage: #C3D2C8; --sage-soft: #E2EBE5; --tan: #C0A184; --tan-deep: #856348; --tan-soft: #EBDFD3;
+  --ok: #1B8F63; --ok-soft: #D6F1E5; --bad: #D2434F; --bad-soft: #FADCDE;
+  --shadow: 0 24px 60px -30px rgba(14, 42, 58, .45);
+  --c1: #ECE6FA; --c1i: #4A3A8C; --c1g: #8C7BD6;
+  --c2: #FFE3D9; --c2i: #9A3416; --c2g: #FF7A59;
+  --c3: #DDF4F3; --c3i: #0A4D63; --c3g: #12A9B8;
+  --c4: #FBEACB; --c4i: #7A4E0B; --c4g: #E1A23C;
+  --c5: #E8EEDC; --c5i: #4E5A3A; --c5g: #7E8C5C;
+  --c6: #DDEFF7; --c6i: #0A4D63; --c6g: #3D8FB8;
+}
+:root[data-palette="lagoon"][data-theme="dark"] { color-scheme: dark;
+    --bg: #071D26; --surface: #0D2E3B; --surface-2: #12384A; --sand: #12384A;
+    --pink-1: #12384A; --pink-2: #1A4A5C; --pink-3: #2A7C88; --pink-4: #3CC4CF; --pink-5: #5CD3DB; --pink-ink: #04262E;
+    --ink: #EAF4F4; --ink-2: #B4CACF; --ink-3: #86A0A7; --line: #3A6170; --line-soft: #173A48; --dot: #4F7C8A;
+    --shape: #2A7C88; --tile-3: #1A4A5C; --inverse: #DDF4F3; --inverse-ink: #0D2E3B; --inverse-ink-2: #3A6170;
+    --mascot-outline: #33505C;
+    --sage: #3F5347; --sage-soft: #253026; --tan: #97795E; --tan-deep: #C0A184; --tan-soft: #302720;
+    --ok: #4FDCA0; --ok-soft: #0E3227; --bad: #FF7F8C; --bad-soft: #3A1B20;
+    --shadow: 0 24px 60px -30px rgba(0, 0, 0, .8);
+    --c1: #241E3E; --c1i: #C4B6FF; --c1g: #8E79E8;
+    --c2: #33201A; --c2i: #FFB093; --c2g: #E8764A;
+    --c3: #0F3036; --c3i: #6FDCE0; --c3g: #2FB8C2;
+    --c4: #332818; --c4i: #F5CB6B; --c4g: #D69A2E;
+    --c5: #26301E; --c5i: #C2D19A; --c5g: #9AAA74;
+    --c6: #142A38; --c6i: #8FCBEA; --c6g: #4FA3CF;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="lagoon"]:not([data-theme="light"]) {
+    --bg: #071D26; --surface: #0D2E3B; --surface-2: #12384A; --sand: #12384A;
+    --pink-1: #12384A; --pink-2: #1A4A5C; --pink-3: #2A7C88; --pink-4: #3CC4CF; --pink-5: #5CD3DB; --pink-ink: #04262E;
+    --ink: #EAF4F4; --ink-2: #B4CACF; --ink-3: #86A0A7; --line: #3A6170; --line-soft: #173A48; --dot: #4F7C8A;
+    --shape: #2A7C88; --tile-3: #1A4A5C; --inverse: #DDF4F3; --inverse-ink: #0D2E3B; --inverse-ink-2: #3A6170;
+    --mascot-outline: #33505C;
+    --sage: #3F5347; --sage-soft: #253026; --tan: #97795E; --tan-deep: #C0A184; --tan-soft: #302720;
+    --ok: #4FDCA0; --ok-soft: #0E3227; --bad: #FF7F8C; --bad-soft: #3A1B20;
+    --shadow: 0 24px 60px -30px rgba(0, 0, 0, .8);
+    --c1: #241E3E; --c1i: #C4B6FF; --c1g: #8E79E8;
+    --c2: #33201A; --c2i: #FFB093; --c2g: #E8764A;
+    --c3: #0F3036; --c3i: #6FDCE0; --c3g: #2FB8C2;
+    --c4: #332818; --c4i: #F5CB6B; --c4g: #D69A2E;
+    --c5: #26301E; --c5i: #C2D19A; --c5g: #9AAA74;
+    --c6: #142A38; --c6i: #8FCBEA; --c6g: #4FA3CF;
+  }
+}
+/* Tuk's island: sky, a sand hill, the sea in front */
+:root[data-palette="lagoon"] .home-hero .stage { background: linear-gradient(180deg, #EAF8F8 0%, #CFEFF3 100%); }
+:root[data-palette="lagoon"] .home-hero .stage .blob { width: 84%; left: 8%; height: 58%; bottom: -24%; background: radial-gradient(ellipse at 50% 20%, #EFD3A0 0%, #D9A04A 85%); }
+:root[data-palette="lagoon"] .home-hero .stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 64px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='14'%3E%3Cpath d='M0 7 q20 -7 40 0 t40 0' fill='none' stroke='%23ffffff' stroke-opacity='.7' stroke-width='2.5'/%3E%3C/svg%3E") 0 6px / 80px 14px repeat-x, linear-gradient(180deg, #5CD3DB 0%, #12A9B8 100%); }
+:root[data-palette="lagoon"] .home-hero .stage .cap { color: #04262E; }
+:root[data-palette="lagoon"][data-theme="dark"] .home-hero .stage { background: linear-gradient(180deg, #071D26 0%, #0F3443 100%); }
+:root[data-palette="lagoon"][data-theme="dark"] .home-hero .stage .blob { background: radial-gradient(ellipse at 50% 20%, #8A6E40 0%, #5E4A2A 85%); }
+:root[data-palette="lagoon"][data-theme="dark"] .home-hero .stage::after { opacity: .75; }
+:root[data-palette="lagoon"][data-theme="dark"] .home-hero .stage .cap { color: #DDF4F3; }
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="lagoon"]:not([data-theme="light"]) .home-hero .stage { background: linear-gradient(180deg, #071D26 0%, #0F3443 100%); }
+  :root[data-palette="lagoon"]:not([data-theme="light"]) .home-hero .stage .blob { background: radial-gradient(ellipse at 50% 20%, #8A6E40 0%, #5E4A2A 85%); }
+  :root[data-palette="lagoon"]:not([data-theme="light"]) .home-hero .stage::after { opacity: .75; }
+  :root[data-palette="lagoon"]:not([data-theme="light"]) .home-hero .stage .cap { color: #DDF4F3; }
+}
+/* the shared Altamar footer strip */
+:root[data-palette="lagoon"] .foot.page { position: relative; }
+:root[data-palette="lagoon"] .foot.page::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #12A9B8, #5CD3DB 45%, #E1A23C 55%, #7E8C5C); }
 </style>
 
 <header class="topbar">
@@ -2060,7 +2133,7 @@ const BRAND = {
   site: 'https://thepastor.github.io/vamos/',
   folder: 'Vamos',
   sample: 'Ana',
-  palette: 'cobalt',
+  palette: 'lagoon',
   table: 'learner_progress',
   /* which companion set this build uses: "cute" (the original four) or "neutral" */
   cast: 'neutral',
@@ -5899,6 +5972,7 @@ const levelUnlocked = () => true;
    whenever BUILD is bumped, and trim the tail past a dozen — nobody reads further back than that.
    Written for whichever build this is, so nothing here names one app's cast or one app's country. */
 const WHATS_NEW = [
+  ['v37', 'A new look: Island Market. Vamos now opens in Lagoon \u2014 Caribbean turquoise and shore colours, with Tuk on a little island above the sea \u2014 in light and dark. Your lessons, streak, Tuk and friends are exactly as they were. If you chose a palette yourself, it stays; Lagoon is in the palette picker too.'],
   ['v36', 'The footer names the maker once instead of twice. Nothing else changed.'],
   ['v35', 'A new maker\u2019s name: Altamar Digital Studio. JohnsonX Labs is now Altamar Digital Studio, a registered business in Kamloops, BC, so the name at the foot of the page, the rights page and the contact address (altamardigitalstudio@gmail.com) have changed. Nothing else changed.'],
   ['v34', 'The name at the foot of the page has changed from JohnsonXCorp to JohnsonX Labs. In British Columbia only an incorporated company may use \u201cCorp\u201d in its name, so the maker\u2019s name now follows the rules. Nothing else changed.'],
@@ -10923,7 +10997,7 @@ const norm = (s) => stripAccents(String(s).toLowerCase()).replace(/[^a-z0-9\u00f
 const gridForm = (w) => stripAccents(String(w).toUpperCase()).replace(/[^A-Z\u00d1]/g, '');
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 let DICT_BY_ES = Object.fromEntries(DICT.map(d => [d.es, d]));   /* rebuilt whenever the course changes */
-const BUILD = { v: 'v36', date: '30 November 2026' };
+const BUILD = { v: 'v37', date: '1 December 2026' };
 const todayStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return todayStr(d); };
 const XP = { lesson: 15, perfect: 5, phrase: 5, passage: 15, huntWord: 2, hunt: 10, card: 1, mistake: 3, dialogue: 10, listen: 3 };
@@ -10976,8 +11050,8 @@ function levelProgress(id) {
 
 /* ----- theme ----- */
 function isDark() { const root = document.documentElement; return root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); }
-const PALETTES = [['rosa', 'Rosa'], ['cobalt', 'Cobalt'], ['indigo', 'Indigo']];
-const PALETTE_TC = { rosa: ['#FEFAE0', '#1E1519'], cobalt: ['#F4F7FA', '#0E1116'], indigo: ['#F7F6FB', '#14121F'] };
+const PALETTES = [['lagoon', 'Lagoon'], ['rosa', 'Rosa'], ['cobalt', 'Cobalt'], ['indigo', 'Indigo']];
+const PALETTE_TC = { lagoon: ['#F6FAF9', '#071D26'], rosa: ['#FEFAE0', '#1E1519'], cobalt: ['#F4F7FA', '#0E1116'], indigo: ['#F7F6FB', '#14121F'] };
 /* Teal was the default until v31 and is saved in a lot of browsers. paletteOf() falls back to rosa
    for anything it does not recognise, so without this map a learner who never touched the theme
    switch would open the app one morning and find it pink. */
