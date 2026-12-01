@@ -5,8 +5,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Vamos">
-<meta name="theme-color" content="#F6FAF9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#071D26" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFF4E2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E1230" media="(prefers-color-scheme: dark)">
 <!-- The card a shared link unfurls into: the app's own mark and its own words, in the brand's
      colours, rather than a bare URL. og:image has to be absolute, so it is built from BRAND_SITE.
 
@@ -39,7 +39,7 @@
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
 <style>
 /* ---------- visual system (hairline grid, warm ground, one strong accent) ----------
    Colours live in tokens only. The palettes at the end of this sheet re-point those tokens, so
@@ -2130,6 +2130,88 @@ html.noanim .vmc .vm-mote { opacity: .9; }
 /* the shared Altamar footer strip */
 :root[data-palette="lagoon"] .foot.page { position: relative; }
 :root[data-palette="lagoon"] .foot.page::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #12A9B8, #5CD3DB 45%, #E1A23C 55%, #7E8C5C); }
+
+/* ================= MERCADO (v41): Vamos's own look =================
+   Market-day colours — hot pink, marigold, sky blue and green on warm paper — with papel picado over
+   Tuk's stage and buttons you can press. A palette like the others: light and dark halves, and the
+   home-card hues for both. The Altamar strip along the top edge is shared with the other apps. */
+body::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 2147483000; pointer-events: none; background: linear-gradient(90deg, #12A9B8, #5CD3DB 45%, #E1A23C 55%, #7E8C5C); }
+:root[data-palette="mercado"] {
+  --bg: #FFF4E2; --surface: #FFFFFF; --surface-2: #FFE9C7; --sand: #FFE9C7;
+  --pink-1: #FFE1EC; --pink-2: #FFB8D2; --pink-3: #FF8AB8; --pink-4: #E8237A; --pink-5: #C2185B; --pink-ink: #2B1450;
+  --ink: #2B1450; --ink-2: #55407A; --ink-3: #7A6896; --line: #2B1450; --line-soft: #F0D8BE; --dot: #2B1450;
+  --shape: #FFB200; --tile-3: #FFB8D2; --inverse: #2B1450; --inverse-ink: #FFE1EC; --inverse-ink-2: #B5A3D0;
+  --sage: #BFE6C7; --sage-soft: #E2F5E5; --tan: #FFB200; --tan-deep: #A86A00; --tan-soft: #FFE6B0;
+  --ok: #1E8E4A; --ok-soft: #D7F3DF; --bad: #D62E4C; --bad-soft: #FFDCE2;
+  --shadow: 0 24px 60px -30px rgba(43, 20, 80, .45);
+  --font-display: "Baloo 2", "Bricolage Grotesque", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --c1: #EDE3FF; --c1i: #5A2DB8; --c1g: #8B5CF6;
+  --c2: #FFE1EC; --c2i: #A3124F; --c2g: #E8237A;
+  --c3: #DDF2FC; --c3i: #0B5E85; --c3g: #1FA8E0;
+  --c4: #FFEFC2; --c4i: #7A4A00; --c4g: #FFB200;
+  --c5: #DDF5E3; --c5i: #1D6B3A; --c5g: #3CC46A;
+  --c6: #FFE4D2; --c6i: #8A3A0B; --c6g: #FF7A2E;
+}
+:root[data-palette="mercado"][data-theme="dark"] { color-scheme: dark;
+    --bg: #1E1230; --surface: #28193F; --surface-2: #33224F; --sand: #33224F;
+    --pink-1: #3A1F45; --pink-2: #5A2A5E; --pink-3: #C9457F; --pink-4: #FF4F96; --pink-5: #FF7AB0; --pink-ink: #FFF1E6;
+    --ink: #FFF1E6; --ink-2: #D6C4E6; --ink-3: #A08DB8; --line: #5E4A80; --line-soft: #33224F; --dot: #7A64A0;
+    --shape: #5A2A5E; --tile-3: #5A2A5E; --inverse: #FFF1E6; --inverse-ink: #28193F; --inverse-ink-2: #5E4A80;
+    --mascot-outline: #55407A;
+    --sage: #2F5238; --sage-soft: #1F3326; --tan: #C98A1A; --tan-deep: #FFC94D; --tan-soft: #3A2A14;
+    --ok: #5EE08F; --ok-soft: #133A24; --bad: #FF7A8C; --bad-soft: #3E1A26;
+    --shadow: 0 24px 60px -30px rgba(0, 0, 0, .8);
+    --font-display: "Baloo 2", "Bricolage Grotesque", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --c1: #2A1F4A; --c1i: #C9B5FF; --c1g: #9B74FF;
+    --c2: #3D1A2E; --c2i: #FF9CC4; --c2g: #FF4F96;
+    --c3: #12304A; --c3i: #8AD6FF; --c3g: #3BB8F0;
+    --c4: #3A2A12; --c4i: #FFD36B; --c4g: #FFB200;
+    --c5: #183A26; --c5i: #8FE6AC; --c5g: #3CC46A;
+    --c6: #3D2216; --c6i: #FFB08A; --c6g: #FF7A2E;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="mercado"]:not([data-theme="light"]) { color-scheme: dark;
+    --bg: #1E1230; --surface: #28193F; --surface-2: #33224F; --sand: #33224F;
+    --pink-1: #3A1F45; --pink-2: #5A2A5E; --pink-3: #C9457F; --pink-4: #FF4F96; --pink-5: #FF7AB0; --pink-ink: #FFF1E6;
+    --ink: #FFF1E6; --ink-2: #D6C4E6; --ink-3: #A08DB8; --line: #5E4A80; --line-soft: #33224F; --dot: #7A64A0;
+    --shape: #5A2A5E; --tile-3: #5A2A5E; --inverse: #FFF1E6; --inverse-ink: #28193F; --inverse-ink-2: #5E4A80;
+    --mascot-outline: #55407A;
+    --sage: #2F5238; --sage-soft: #1F3326; --tan: #C98A1A; --tan-deep: #FFC94D; --tan-soft: #3A2A14;
+    --ok: #5EE08F; --ok-soft: #133A24; --bad: #FF7A8C; --bad-soft: #3E1A26;
+    --shadow: 0 24px 60px -30px rgba(0, 0, 0, .8);
+    --font-display: "Baloo 2", "Bricolage Grotesque", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --c1: #2A1F4A; --c1i: #C9B5FF; --c1g: #9B74FF;
+    --c2: #3D1A2E; --c2i: #FF9CC4; --c2g: #FF4F96;
+    --c3: #12304A; --c3i: #8AD6FF; --c3g: #3BB8F0;
+    --c4: #3A2A12; --c4i: #FFD36B; --c4g: #FFB200;
+    --c5: #183A26; --c5i: #8FE6AC; --c5g: #3CC46A;
+    --c6: #3D2216; --c6i: #FFB08A; --c6g: #FF7A2E;
+  }
+}
+:root[data-palette="mercado"] .wordmark .mos, :root[data-palette="mercado"] .home-hero .copy h1 .mos { color: #FFFFFF; }
+:root[data-palette="mercado"] .home-hero .copy h1 .mos { transform: rotate(-2deg); box-shadow: 0 .06em 0 #8E0F44; }
+:root[data-palette="mercado"] .topbar .cta .btn, :root[data-palette="mercado"] .btn.rose { color: #FFFFFF; }
+:root[data-palette="mercado"] .btn { font-family: var(--font-display); font-weight: 700; font-size: .84rem; letter-spacing: .04em; padding-top: 9px; padding-bottom: 9px; }
+:root[data-palette="mercado"] .btn.sm { font-size: .76rem; }
+:root[data-palette="mercado"] .btn.primary { background: #FFB200; border-color: #FFB200; color: #2B1450; box-shadow: 0 4px 0 #C77F00; }
+:root[data-palette="mercado"] .btn.primary:hover { background: #FFC22E; border-color: #FFC22E; color: #2B1450; }
+:root[data-palette="mercado"] .btn.primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #C77F00; }
+:root[data-palette="mercado"] .btn.pink { box-shadow: 0 4px 0 var(--pink-3); }
+:root[data-palette="mercado"] .home-hero .stage { background: linear-gradient(180deg, #A8E4FB 0%, #5CC6EE 100%); padding-top: 64px; }
+:root[data-palette="mercado"] .home-hero .stage .blob { width: 84%; left: 8%; height: 58%; bottom: -24%; background: radial-gradient(ellipse at 50% 20%, #FFD45C 0%, #FFB200 85%); }
+:root[data-palette="mercado"] .home-hero .stage::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 30px; pointer-events: none; z-index: 1;
+  background: repeating-linear-gradient(90deg, #E8237A 0 52px, #FFB200 52px 104px, #1FA8E0 104px 156px, #3CC46A 156px 208px, #8B5CF6 208px 260px); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='30'%3E%3Cpath fill-rule='evenodd' d='M0 0H52V18L39 30L26 18L13 30L0 18Z M10 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z M36 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z M23 7h6v6h-6Z' fill='%23000'/%3E%3C/svg%3E") repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='30'%3E%3Cpath fill-rule='evenodd' d='M0 0H52V18L39 30L26 18L13 30L0 18Z M10 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z M36 10a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z M23 7h6v6h-6Z' fill='%23000'/%3E%3C/svg%3E") repeat-x; }
+:root[data-palette="mercado"] .home-hero .stage .cap { color: #2B1450; }
+:root[data-palette="mercado"][data-theme="dark"] .home-hero .stage { background: linear-gradient(180deg, #1A2752 0%, #2A1F55 100%); }
+:root[data-palette="mercado"][data-theme="dark"] .home-hero .stage .blob { background: radial-gradient(ellipse at 50% 20%, #B07A1A 0%, #7A520E 85%); }
+:root[data-palette="mercado"][data-theme="dark"] .home-hero .stage .cap { color: #FFF1E6; }
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="mercado"]:not([data-theme="light"]) .home-hero .stage { background: linear-gradient(180deg, #1A2752 0%, #2A1F55 100%); }
+  :root[data-palette="mercado"]:not([data-theme="light"]) .home-hero .stage .blob { background: radial-gradient(ellipse at 50% 20%, #B07A1A 0%, #7A520E 85%); }
+  :root[data-palette="mercado"]:not([data-theme="light"]) .home-hero .stage .cap { color: #FFF1E6; }
+}
+:root[data-palette="mercado"] .foot.page { position: relative; }
+:root[data-palette="mercado"] .foot.page::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #12A9B8, #5CD3DB 45%, #E1A23C 55%, #7E8C5C); }
 </style>
 
 <header class="topbar">
@@ -2203,7 +2285,7 @@ const BRAND = {
   site: 'https://thepastor.github.io/vamos/',
   folder: 'Vamos',
   sample: 'Ana',
-  palette: 'lagoon',
+  palette: 'mercado',
   table: 'learner_progress',
   /* which companion set this build uses: "cute" (the original four) or "neutral" */
   cast: 'neutral',
@@ -7607,6 +7689,7 @@ const levelUnlocked = () => true;
    whenever BUILD is bumped, and trim the tail past a dozen — nobody reads further back than that.
    Written for whichever build this is, so nothing here names one app's cast or one app's country. */
 const WHATS_NEW = [
+  ['v41', 'A look of its own: Mercado. Vamos now opens in market colours \u2014 hot pink, marigold, sky blue and green \u2014 with papel picado over Tuk, a marigold hill under a blue sky, rounder headings and buttons you can press. Dark mode is a deep plum night in the same colours. If you chose a palette yourself, it stays; Lagoon, Rosa, Cobalt and Indigo are still in Settings.'],
   ['v40', 'A living cast. All twelve companions are redrawn with soft shading and five growth stages of their own \u2014 Gama starts as a tadpole, Kon counts her way up to nine tails, Alicanto\u2019s wings turn from dust to silver to gold. They breathe, blink and look around, and a tap makes them hop. Everything they wear is redrawn to match and moves with them. Less motion in Settings stops the animation. Your progress, companions and wardrobe are exactly as they were.'],
   ['v39', 'The companions, one level up: soft shading and coloured eyes; each one now grows in its own way \u2014 Kon gains tails until she has nine, Tuk\u2019s tail streams out, Alux\u2019s hat sprouts maize, Gama trades his tadpole tail for a headband; everything they wear now has the same ink edge as the drawings; and a new Two Shores pack from the Bahamas and Kamloops, from a Junkanoo headdress to a Thompson River paddle and the northern lights. Everything you own stays yours.'],
   ['v38', 'A new cast and a tidier app. All twelve companions are redrawn in a storybook style, each with a shape of their own \u2014 Tuk\u2019s long tail, Alux\u2019s wide hat, Carbunco\u2019s glowing gem, Gama\u2019s big wide grin \u2014 and everything they wear still fits. Also fixed: the shop\u2019s bag bar no longer covers items, prices stay on one line, tabs no longer run off the screen on phones, and the placement test\u2019s level tag no longer covers the question. Your progress, companions and wardrobe are exactly as they were.'],
@@ -12635,7 +12718,7 @@ const norm = (s) => stripAccents(String(s).toLowerCase()).replace(/[^a-z0-9\u00f
 const gridForm = (w) => stripAccents(String(w).toUpperCase()).replace(/[^A-Z\u00d1]/g, '');
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 let DICT_BY_ES = Object.fromEntries(DICT.map(d => [d.es, d]));   /* rebuilt whenever the course changes */
-const BUILD = { v: 'v40', date: '1 December 2026' };
+const BUILD = { v: 'v41', date: '1 December 2026' };
 const todayStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return todayStr(d); };
 const XP = { lesson: 15, perfect: 5, phrase: 5, passage: 15, huntWord: 2, hunt: 10, card: 1, mistake: 3, dialogue: 10, listen: 3 };
@@ -12688,8 +12771,8 @@ function levelProgress(id) {
 
 /* ----- theme ----- */
 function isDark() { const root = document.documentElement; return root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches); }
-const PALETTES = [['lagoon', 'Lagoon'], ['rosa', 'Rosa'], ['cobalt', 'Cobalt'], ['indigo', 'Indigo']];
-const PALETTE_TC = { lagoon: ['#F6FAF9', '#071D26'], rosa: ['#FEFAE0', '#1E1519'], cobalt: ['#F4F7FA', '#0E1116'], indigo: ['#F7F6FB', '#14121F'] };
+const PALETTES = [['mercado', 'Mercado'], ['lagoon', 'Lagoon'], ['rosa', 'Rosa'], ['cobalt', 'Cobalt'], ['indigo', 'Indigo']];
+const PALETTE_TC = { mercado: ['#FFF4E2', '#1E1230'], lagoon: ['#F6FAF9', '#071D26'], rosa: ['#FEFAE0', '#1E1519'], cobalt: ['#F4F7FA', '#0E1116'], indigo: ['#F7F6FB', '#14121F'] };
 /* Teal was the default until v31 and is saved in a lot of browsers. paletteOf() falls back to rosa
    for anything it does not recognise, so without this map a learner who never touched the theme
    switch would open the app one morning and find it pink. */
