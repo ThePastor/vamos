@@ -1984,6 +1984,9 @@ html.standalone #testbar { top: calc(64px + max(env(safe-area-inset-top, 0px), 6
 :root[data-theme="dark"] .lcard.c4, :root:not([data-theme="light"]) .lcard.c4 { --cb: var(--c4, #FCEFD1); --ci: var(--c4i, #7E5405); --cg: var(--c4g, #E8A21C); }
 :root[data-theme="dark"] .lcard.c5, :root:not([data-theme="light"]) .lcard.c5 { --cb: var(--c5, #FFE2EF); --ci: var(--c5i, #8C1D53); --cg: var(--c5g, #D6357F); }
 :root[data-theme="dark"] .lcard.c6, :root:not([data-theme="light"]) .lcard.c6 { --cb: var(--c6, #E8F5D8); --ci: var(--c6i, #375F17); --cg: var(--c6g, #5CA82E); }
+
+/* v36: the footer names the maker once (the By Altamar Digital Studio link); the dedication stays under the Home hero */
+.foot #footcredit{display:none}
 </style>
 
 <header class="topbar">
@@ -5896,6 +5899,7 @@ const levelUnlocked = () => true;
    whenever BUILD is bumped, and trim the tail past a dozen — nobody reads further back than that.
    Written for whichever build this is, so nothing here names one app's cast or one app's country. */
 const WHATS_NEW = [
+  ['v36', 'The footer names the maker once instead of twice. Nothing else changed.'],
   ['v35', 'A new maker\u2019s name: Altamar Digital Studio. JohnsonX Labs is now Altamar Digital Studio, a registered business in Kamloops, BC, so the name at the foot of the page, the rights page and the contact address (altamardigitalstudio@gmail.com) have changed. Nothing else changed.'],
   ['v34', 'The name at the foot of the page has changed from JohnsonXCorp to JohnsonX Labs. In British Columbia only an incorporated company may use \u201cCorp\u201d in its name, so the maker\u2019s name now follows the rules. Nothing else changed.'],
   ['v33', 'The footer has a new link, By JohnsonXCorp, that opens the JohnsonXCorp homepage with the other apps.'],
@@ -10919,7 +10923,7 @@ const norm = (s) => stripAccents(String(s).toLowerCase()).replace(/[^a-z0-9\u00f
 const gridForm = (w) => stripAccents(String(w).toUpperCase()).replace(/[^A-Z\u00d1]/g, '');
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 let DICT_BY_ES = Object.fromEntries(DICT.map(d => [d.es, d]));   /* rebuilt whenever the course changes */
-const BUILD = { v: 'v35', date: '30 November 2026' };
+const BUILD = { v: 'v36', date: '30 November 2026' };
 const todayStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return todayStr(d); };
 const XP = { lesson: 15, perfect: 5, phrase: 5, passage: 15, huntWord: 2, hunt: 10, card: 1, mistake: 3, dialogue: 10, listen: 3 };
