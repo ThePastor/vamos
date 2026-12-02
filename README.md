@@ -2,7 +2,7 @@
 
 Learn **Spanish, French or Japanese** from the first word to reading a novel in the original — six levels, a verb trainer, six games and a house full of companions you raise as you go. It installs to a phone and works with no connection.
 
-**Live app:** https://thepastor.github.io/vamos/
+**Live app:** https://altamar.studio/vamos/
 
 ---
 
