@@ -8138,6 +8138,7 @@ const levelUnlocked = () => true;
    whenever BUILD is bumped, and trim the tail past a dozen — nobody reads further back than that.
    Written for whichever build this is, so nothing here names one app's cast or one app's country. */
 const WHATS_NEW = [
+  ["v44", "The terms of use are now dated 2 December 2026, the day Vamos moved to altamar.studio; nothing in them changed. And updates reach you sooner: when Vamos moves or a new version is published, the next time you open it online you get the new one."],
   ['v43', 'The email that confirms a new account now brings you back to Vamos.'],
   ['v42', 'Accounts. Log in from the top bar with your email and a password, or with Google once it is switched on. It is one Altamar account: the same sign-in works in Read Fast, UNI Made EZ and Syllabus Desk. Signed in, your progress, companions and wardrobe save to your account and follow you to any device. Made a Vamos account before with a name and password? It still works, and signing in with your new account carries your progress across.'],
   ['v41', 'A look of its own: Mercado. Vamos now opens in market colours \u2014 hot pink, marigold, sky blue and green \u2014 with papel picado over Tuk, a marigold hill under a blue sky, rounder headings and buttons you can press. Dark mode is a deep plum night in the same colours. If you chose a palette yourself, it stays; Lagoon, Rosa, Cobalt and Indigo are still in Settings.'],
@@ -13201,7 +13202,7 @@ const norm = (s) => stripAccents(String(s).toLowerCase()).replace(/[^a-z0-9\u00f
 const gridForm = (w) => stripAccents(String(w).toUpperCase()).replace(/[^A-Z\u00d1]/g, '');
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 let DICT_BY_ES = Object.fromEntries(DICT.map(d => [d.es, d]));   /* rebuilt whenever the course changes */
-const BUILD = { v: 'v43', date: '2 December 2026' };
+const BUILD = { v: 'v44', date: '2 December 2026' };
 const todayStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return todayStr(d); };
 const XP = { lesson: 15, perfect: 5, phrase: 5, passage: 15, huntWord: 2, hunt: 10, card: 1, mistake: 3, dialogue: 10, listen: 3 };

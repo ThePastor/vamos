@@ -1,7 +1,7 @@
 /* Vamos service worker — makes the app installable and fully usable offline.
    The whole app is one HTML file, so "offline" mostly means: keep index.html, the icons and the fonts.
    The version below is stamped by build.sh from BUILD.v in part4-app.js; a new build = a new cache. */
-const VERSION = 'v43';
+const VERSION = 'v44';
 const SHELL = 'vamos-shell-' + VERSION;
 const FONTS = 'vamos-fonts';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
@@ -25,6 +25,10 @@ self.addEventListener('message', (e) => {
 
 const isFont = (u) => /fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
 const isSupabase = (u) => /supabase\.(co|in)$/.test(u.hostname);
+const keepable = (r) => !!r && r.ok && r.type === 'basic' && !r.redirected;
+const isRedirect = (r) => !!r && (r.type === 'opaqueredirect' || (r.status >= 300 && r.status < 400));
+const APP_DIR = new URL('./', self.location).pathname;
+const isAppPage = (u) => u.pathname === APP_DIR || u.pathname === APP_DIR + 'index.html';
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;
@@ -43,14 +47,20 @@ self.addEventListener('fetch', (e) => {
      app went on showing a 404 long after the site was back. That is the bug behind "the link
      404s every time I update".
      Now: only a good response is trusted. Anything else falls back to the copy already held, and
-     the bad response is only returned when there is nothing at all to fall back on. */
+     the bad response is only returned when there is nothing at all to fall back on.
+     v44: a redirect is a good answer too, and is passed straight on, the way Syllabus Desk's netFirst
+     does it. Until v43 a redirect counted as "not the app", so when Vamos moved to altamar.studio,
+     returning learners were handed the old copy at the old address instead of being sent on.
+     Only a good, unredirected copy of the app page itself is saved as index.html. */
   if (req.mode === 'navigate') {
     e.respondWith((async () => {
       const c = await caches.open(SHELL);
       let fresh = null;
       try { fresh = await fetchWithTimeout(req, 4000); } catch (err) { fresh = null; }
-      if (fresh && fresh.ok) {
-        try { await c.put('./index.html', fresh.clone()); } catch (err) { /* quota; not fatal */ }
+      if (fresh && (fresh.ok || isRedirect(fresh))) {
+        if (keepable(fresh) && isAppPage(url)) {
+          try { await c.put('./index.html', fresh.clone()); } catch (err) { /* quota; not fatal */ }
+        }
         return fresh;
       }
       const held = (await c.match('./index.html')) || (await c.match('./'));

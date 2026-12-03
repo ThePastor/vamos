@@ -3,7 +3,7 @@
 **Vamos** and **Hablemos** are published by Anndy Johnson, operating as Altamar Digital Studio.
 Using either application means accepting these terms. They are short on purpose.
 
-Last updated: 4 September 2026.
+Last updated: 2 December 2026.
 
 ## What you get
 
