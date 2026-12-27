@@ -3,7 +3,7 @@
 **Vamos** and **Hablemos** are published by Anndy Johnson, operating as Altamar Digital Studio.
 Using either application means accepting these terms. They are short on purpose.
 
-Last updated: 2 December 2026.
+Last updated: 27 December 2026.
 
 ## What you get
 
@@ -26,7 +26,7 @@ all of them:
 | When | Where to | What is sent |
 |---|---|---|
 | Every time the app loads | Google Fonts (`fonts.googleapis.com`, `fonts.gstatic.com`) | Your IP address and browser identification, as with any web font. No progress, no account details. Once installed to a home screen the fonts are cached and this stops. |
-| Only if cloud sync is switched on | Your Supabase project | A first name, an identifier derived from a PIN, and practice state — words learned, XP, streak, coins, items owned, lesson progress. Never the PIN itself. |
+| Only if you make an account | Our database, run by Supabase on a server in Canada | Your name, email, whether you are a student or professor, and practice state: words learned, XP, streak, coins, items owned, lesson progress. Your password is handled by the sign-in service and is never readable by us. |
 | Every time the app loads | GitHub Pages, the host | Your IP address and the file requested, in ordinary web server logs kept by GitHub. |
 | Only while you use Speaking practice | Your browser's speech recognition service | A recording of your voice. **In Chrome and Edge this is sent to Google's servers to be transcribed.** Safari on Apple devices may process it on-device. This is the browser's own facility, not ours, and nothing is stored by this application. Speaking practice is optional; every other part of the app works without the microphone. |
 
@@ -39,16 +39,14 @@ any kind. There is nothing to opt out of, because there is nothing collecting.
 
 ## Accounts, if you make one
 
-An account is a first name and a PIN of your choosing. The PIN is never stored or
-transmitted; an identifier derived from it is. That means two things worth knowing:
+Vamos uses one Altamar account, shared with our other apps: name, email, whether you
+are a student or professor, and a password. Forgotten passwords are reset by email.
 
-- **A forgotten PIN cannot be recovered**, by you or by us. There is no reset,
-  because there is nothing to reset against.
-- Anyone who knows both the name and the PIN can reach that progress. Do not use a
-  PIN you use for anything that matters.
+Older Vamos and Hablemos accounts used only a name and a PIN or password. Those cannot
+be recovered if forgotten, and anyone who knows both can reach that progress. Hablemos
+stopped saving progress online on 27 December 2026; it still saves on your own device.
 
-Use a first name, a nickname, or anything you like. Nothing checks, and nothing else
-about you is asked for or wanted.
+Each device can open only its own saved record. To have an account deleted, email us.
 
 ## Children
 
