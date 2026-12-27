@@ -2735,7 +2735,7 @@ const BRAND = {
   folder: 'Vamos',
   sample: 'Ana',
   palette: 'mercado',
-  table: 'learner_progress',
+  table: 'vamos_progress',
   /* which companion set this build uses: "cute" (the original four) or "neutral" */
   cast: 'neutral',
   /* "guatemala" keeps the single-country layer; "latam" widens it across the region */
@@ -2750,7 +2750,7 @@ const BRAND = {
   /* SHA-256 of the owner passcode. Set it and that passcode is the only way into the Owner page,
      on every device, with no database involved. Empty: the first device to claim it wins. */
   ownerPass: '',
-  cloud: { url: 'https://odckklulbdykyrucrcql.supabase.co', key: 'sb_publishable_3h31RaClbqgYg387LJdYmQ_Wx3kWHnj' },
+  cloud: { url: 'https://gwwiaijfqovhizrmfxuk.supabase.co', key: 'sb_publishable_XGdorbBh5VFVwwBx_UgApQ_EoN0nRqo' },
 };
 /* the localStorage prefix for everything this copy saves. It comes from BRAND.id, and it is defined
    here rather than in part4 because the cloud and PWA parts load first and build their keys from it. */
@@ -7379,7 +7379,7 @@ function summary() {
 /* The project this build ships with (from the brand file). Empty in a fresh copy: the app then runs on the
    device alone until an owner pastes a URL and key into Owner → Setup. The anon key is public by design. */
 const CLOUD_DEFAULT = (BRAND.cloud && BRAND.cloud.url && BRAND.cloud.key) ? { url: BRAND.cloud.url, key: BRAND.cloud.key } : null;
-function cloudCfg() { try { return JSON.parse(localStorage.getItem(CLOUD_KEY) || 'null') || CLOUD_DEFAULT; } catch (e) { return CLOUD_DEFAULT; } }
+function cloudCfg() { try { const c = JSON.parse(localStorage.getItem(CLOUD_KEY) || 'null'); return c && !/odckklulbdykyrucrcql/.test(c.url) ? c : CLOUD_DEFAULT; } catch (e) { return CLOUD_DEFAULT; } }
 function setCloudCfg(c) { try { c ? localStorage.setItem(CLOUD_KEY, JSON.stringify(c)) : localStorage.removeItem(CLOUD_KEY); } catch (e) {} }
 function encodeSetup(c) { try { return btoa(JSON.stringify({ u: c.url, k: c.key })).replace(/=+$/, ''); } catch (e) { return ''; } }
 function decodeSetup(code) {
@@ -7399,8 +7399,9 @@ const Cloud = {
   lastSent: '',
   on() { return !!cloudCfg(); },
   blocked() { return ON_CLAUDE; },
-  head(cfg, extra) {
-    return Object.assign({ apikey: cfg.key, Authorization: 'Bearer ' + cfg.key, 'Content-Type': 'application/json' }, extra || {});
+  /* x-learner names the one row this request is about. The database refuses every other row. */
+  head(cfg, extra, id) {
+    return Object.assign({ apikey: cfg.key, Authorization: 'Bearer ' + cfg.key, 'Content-Type': 'application/json', 'x-learner': id || rowId() }, extra || {});
   },
   setState(s, m) { Cloud.state = s; Cloud.msg = m || ''; document.querySelectorAll('[data-cloudstate]').forEach(el => paintCloudPill(el)); },
   /* upsert this learner's row */
@@ -7444,7 +7445,7 @@ const Cloud = {
   },
   async get(id) {
     const cfg = cloudCfg(); if (!cfg || Cloud.blocked()) return null;
-    const r = await fetch(cfg.url + '/rest/v1/' + TABLE + '?id=eq.' + encodeURIComponent(id) + '&select=id,name,updated_at,payload', { headers: Cloud.head(cfg) });
+    const r = await fetch(cfg.url + '/rest/v1/' + TABLE + '?id=eq.' + encodeURIComponent(id) + '&select=id,name,updated_at,payload', { headers: Cloud.head(cfg, null, id) });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const rows = await r.json(); return rows[0] || null;
   },
@@ -7456,7 +7457,7 @@ const Cloud = {
   },
   async patch(id, payload) {
     const cfg = cloudCfg(); if (!cfg || Cloud.blocked()) return;
-    await fetch(cfg.url + '/rest/v1/' + TABLE + '?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: Cloud.head(cfg, { Prefer: 'return=minimal' }), body: JSON.stringify({ payload }) }).catch(() => {});
+    await fetch(cfg.url + '/rest/v1/' + TABLE + '?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: Cloud.head(cfg, { Prefer: 'return=minimal' }, id), body: JSON.stringify({ payload }) }).catch(() => {});
   },
   /* on open: if the account's cloud copy is newer and not behind, take it — that is what makes a second device just work */
   async pull() {
@@ -7653,7 +7654,7 @@ async function claimOwner(hash) {
   try {
     await fetch(cfg.url + '/rest/v1/' + TABLE, {
       method: 'POST',
-      headers: Cloud.head(cfg, { Prefer: 'resolution=ignore-duplicates,return=minimal' }),
+      headers: Cloud.head(cfg, { Prefer: 'resolution=ignore-duplicates,return=minimal' }, OWNER_ROW),
       body: JSON.stringify({ id: OWNER_ROW, name: '', updated_at: new Date().toISOString(), payload: { owner: hash, at: new Date().toISOString(), v: BUILD.v } }),
     });
   } catch (e) {}
@@ -8138,6 +8139,7 @@ const levelUnlocked = () => true;
    whenever BUILD is bumped, and trim the tail past a dozen — nobody reads further back than that.
    Written for whichever build this is, so nothing here names one app's cast or one app's country. */
 const WHATS_NEW = [
+  ['v45', 'Your saved progress moved to a new home with a stronger lock: each device can now open only its own record. Nothing you earned has changed.'],
   ["v44", "The terms of use are now dated 2 December 2026, the day Vamos moved to altamar.studio; nothing in them changed. And updates reach you sooner: when Vamos moves or a new version is published, the next time you open it online you get the new one."],
   ['v43', 'The email that confirms a new account now brings you back to Vamos.'],
   ['v42', 'Accounts. Log in from the top bar with your email and a password, or with Google once it is switched on. It is one Altamar account: the same sign-in works in Read Fast, UNI Made EZ and Syllabus Desk. Signed in, your progress, companions and wardrobe save to your account and follow you to any device. Made a Vamos account before with a name and password? It still works, and signing in with your new account carries your progress across.'],
@@ -13202,7 +13204,7 @@ const norm = (s) => stripAccents(String(s).toLowerCase()).replace(/[^a-z0-9\u00f
 const gridForm = (w) => stripAccents(String(w).toUpperCase()).replace(/[^A-Z\u00d1]/g, '');
 const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 let DICT_BY_ES = Object.fromEntries(DICT.map(d => [d.es, d]));   /* rebuilt whenever the course changes */
-const BUILD = { v: 'v44', date: '2 December 2026' };
+const BUILD = { v: 'v45', date: '27 December 2026' };
 const todayStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return todayStr(d); };
 const XP = { lesson: 15, perfect: 5, phrase: 5, passage: 15, huntWord: 2, hunt: 10, card: 1, mistake: 3, dialogue: 10, listen: 3 };
@@ -15497,6 +15499,7 @@ async function loadOwner() {
   const box = $('#ownerBody'); if (!box) return;
   box.innerHTML = '<p class="muted">Loading…</p>';
   try {
+    if (TABLE === 'vamos_progress') { box.innerHTML = '<div class="notice">The learner list is now private to the database. Open Supabase, then the Syllabus Desk project: accounts are under Authentication, and progress is in the vamos_progress table.</div>'; return; }
     const rows = (await Cloud.all()).filter(r => r.id !== OWNER_ROW && !(r.payload && r.payload.migrated_to));
     box.dataset.count = rows.length;
     if (!rows.length) { box.innerHTML = `<div class="notice">No learners yet. Open ${esc(BRAND.name)} on the other device, put a name in <b>Casita → your name</b>, and earn a little XP — the row appears here within a few seconds.</div>`; return; }
